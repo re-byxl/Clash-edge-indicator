@@ -1,0 +1,329 @@
+/* Proxy Indicator — 设置页布局。主题、按钮、输入框、卡片都在 shared.css 里。 */
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.page-head .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface-accent);
+  color: var(--accent);
+}
+
+.brand-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+}
+
+.page-sub {
+  margin-top: 1px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+#dirty-note {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.page > .card {
+  margin-bottom: 14px;
+  padding: 16px 18px;
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: 14px;
+}
+
+.field > label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.field .input[type="text"],
+.field .input[type="password"] {
+  height: 34px;
+}
+
+.field-row {
+  display: flex;
+  gap: 14px;
+}
+
+.field-switch {
+  margin: 2px 0 10px;
+  font-size: 12.5px;
+}
+
+.field-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hint {
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.card > .hint {
+  margin: -2px 0 12px;
+}
+
+.card-head .notice {
+  margin: -4px 0 -4px 0;
+}
+
+.notes {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.notes li + li {
+  margin-top: 4px;
+}
+
+.notes strong {
+  color: var(--text);
+}
+
+/* ---------------------------------------------------------------- 悬浮球 */
+
+textarea.input {
+  height: auto;
+  padding: 8px 10px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* 一行里的下拉框放不下时换行，而不是挤成一条缝。 */
+.field-row {
+  flex-wrap: wrap;
+}
+
+.field-row > .field {
+  flex-basis: 180px;
+}
+
+/* ---------------------------------------------------------------- 映射规则 */
+
+.add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.input.narrow {
+  flex: none;
+  width: 150px;
+}
+
+.map-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.map-list:empty {
+  display: none;
+}
+
+.map-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) 150px auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--surface);
+}
+
+.map-row + .map-row {
+  border-top: 1px solid var(--border);
+}
+
+.map-row:first-child {
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.map-row:last-child {
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+.map-row .icon-btn {
+  width: 24px;
+  height: 24px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.map-row .icon-btn:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.map-pattern {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.region-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.region-tag img {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+/* ---------------------------------------------------------------- 节点选择器 */
+
+.nodes {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.nodes-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.nodes-title {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.nodes-list {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.node-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 128px 130px auto;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  background: var(--surface);
+}
+
+.node-row + .node-row {
+  border-top: 1px solid var(--border);
+}
+
+.node-row.unknown {
+  background: var(--amber-soft);
+}
+
+.node-row img {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+.node-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.node-provider {
+  margin-left: 6px;
+  color: var(--text-3);
+  font-size: 11.5px;
+}
+
+.node-status {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.node-row.unknown .node-status {
+  color: var(--amber);
+}
+
+.node-row .input {
+  height: 28px;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .page-head,
+  .field-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nodes-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-row,
+  .node-row {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+
+  .map-row .region-tag,
+  .node-row .node-status {
+    display: none;
+  }
+}

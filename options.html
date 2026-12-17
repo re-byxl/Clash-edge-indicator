@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proxy Indicator 设置</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="page-head">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/>
+          <path d="M8 12h8M12 8v8"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="page-title">Proxy Indicator 设置</h1>
+        <div class="page-sub">读取本机 Mihomo / FlClash External Controller · <span id="version">v0.4.0</span></div>
+      </div>
+    </div>
+    <div class="page-actions">
+      <span id="dirty-note" class="muted" hidden>有未保存的修改</span>
+      <button id="save" class="btn" type="button">保存设置</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="section-label">连接</span>
+      <span id="test-result" class="notice">尚未测试</span>
+    </div>
+    <div class="field">
+      <label for="controller">Controller 地址</label>
+      <input id="controller" class="input" type="text" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:9090">
+      <div class="hint">在 FlClash 中启用 External Controller 后，这里默认是 <span class="mono">127.0.0.1:9090</span>。为安全起见只接受本机地址。</div>
+    </div>
+    <div class="field">
+      <label for="secret">Secret</label>
+      <input id="secret" class="input" type="password" spellcheck="false" autocomplete="off" placeholder="没有设置就留空">
+    </div>
+    <div class="field-actions">
+      <button id="test" class="btn ghost" type="button">保存并测试连接</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="section-label">刷新与角标</span></div>
+    <div class="field-row">
+      <div class="field">
+        <label for="popup-interval">弹窗自动刷新</label>
+        <select id="popup-interval" class="input">
+          <option value="1000">每 1 秒</option>
+          <option value="1500">每 1.5 秒</option>
+          <option value="3000">每 3 秒</option>
+          <option value="5000">每 5 秒</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="background-interval">后台刷新</label>
+        <select id="background-interval" class="input">
+          <option value="0">关闭</option>
+          <option value="15">每 15 秒</option>
+          <option value="30">每 30 秒</option>
+          <option value="60">每 1 分钟</option>
+          <option value="300">每 5 分钟</option>
+        </select>
+      </div>
+    </div>
+    <label class="switch field-switch">
+      <input type="checkbox" id="badge-text">
+      <span class="track"></span>
+      <span>在工具栏图标上叠加角标文字（US / DIR / VPN）</span>
+    </label>
+    <div class="hint">后台刷新会定时唤醒扩展，更新所有标签页的图标与角标，节点切换后不用切标签页也能看到；关闭后只在切换标签页、页面加载完成或打开弹窗时更新。</div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="section-label">悬浮球</span></div>
+    <label class="switch field-switch">
+      <input type="checkbox" id="float-enabled">
+      <span class="track"></span>
+      <span>在网页侧边显示悬浮球</span>
+    </label>
+    <div class="field-row">
+      <div class="field">
+        <label for="float-mode">档位</label>
+        <select id="float-mode" class="input">
+          <option value="medium">中等（节点 + 延迟 + 网速）</option>
+          <option value="minimal">极小（仅图标）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="float-traffic">第二行显示</label>
+        <select id="float-traffic" class="input">
+          <option value="rate">网速</option>
+          <option value="total">累计流量</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="float-side">位置</label>
+        <select id="float-side" class="input">
+          <option value="right">靠右</option>
+          <option value="left">靠左</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="float-interval">刷新间隔</label>
+        <select id="float-interval" class="input">
+          <option value="1000">每 1 秒</option>
+          <option value="2000">每 2 秒</option>
+          <option value="3000">每 3 秒</option>
+          <option value="5000">每 5 秒</option>
+          <option value="0">跟随后台刷新</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="float-autohide">闲置后贴边隐藏</label>
+        <select id="float-autohide" class="input">
+          <option value="5">5 秒后</option>
+          <option value="10">10 秒后</option>
+          <option value="30">30 秒后</option>
+          <option value="0">不隐藏</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint">
+      点击悬浮球打开弹窗；右键可切换档位、重新测延迟、在本站隐藏；按住上下拖动可调整高度。
+      贴边隐藏后只留一条细边，颜色跟随状态，鼠标移上去即展开。
+      刷新间隔越短网速越实时，占用也越高；选“跟随后台刷新”时网速意义不大，建议改看累计流量。
+    </div>
+    <div class="field">
+      <label for="float-blocklist">不显示悬浮球的站点</label>
+      <textarea id="float-blocklist" class="input" rows="4" spellcheck="false" autocomplete="off" placeholder="每行一个域名，例如 github.com"></textarea>
+      <div class="hint">子域名一并生效。在悬浮球上右键选“在本站隐藏”会自动加到这里，并且立即对所有页面生效。</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <span class="section-label">节点地区映射</span>
+      <button id="load-nodes" class="btn small ghost" type="button">从 Mihomo 读取节点</button>
+    </div>
+    <div class="hint">工具栏图标靠节点名里的地区信息来判断。名字里认不出来时，可以在这里手动指定：匹配方式是“节点名包含”，不区分大小写，靠前的规则优先。</div>
+
+    <div class="add-row">
+      <input id="map-pattern" class="input" type="text" spellcheck="false" placeholder="节点名里包含的文字，例如 BGP-05" aria-label="匹配内容">
+      <select id="map-region" class="input narrow" aria-label="地区"></select>
+      <button id="map-add" class="btn" type="button">添加</button>
+    </div>
+
+    <div id="map-list" class="map-list"></div>
+    <div id="map-empty" class="empty">还没有映射规则</div>
+
+    <div id="nodes-panel" class="nodes" hidden>
+      <div class="nodes-head">
+        <span class="nodes-title">当前节点</span>
+        <span id="nodes-summary" class="muted"></span>
+        <input id="nodes-search" class="input" type="search" placeholder="筛选节点" aria-label="筛选节点" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="hint">黄色的是目前识别不出地区的节点。选好地区后点“使用”，会自动添加一条按完整节点名匹配的规则。</div>
+      <div id="nodes-list" class="nodes-list"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="section-label">权限与隐私</span></div>
+    <ul class="notes">
+      <li><strong>storage</strong>：保存本页的设置。另外用 <span class="mono">storage.session</span> 在浏览器运行期间记住“哪个标签页请求过哪些域名”和最近一次观测到的节点，关闭浏览器即清空。</li>
+      <li><strong>tabs</strong>：读取标签页的标题、地址和图标，用来把连接对应到标签页。</li>
+      <li><strong>webRequest 与站点访问权限</strong>（HTTP、HTTPS、WebSocket）：只读取每个请求的<strong>域名</strong>，用来判断某条连接属于哪个标签页。不读取请求内容，也不修改或拦截任何请求。</li>
+      <li><strong>alarms</strong>：按上面设置的间隔在后台刷新工具栏图标。</li>
+      <li><strong>悬浮球</strong>：扩展会向每个 HTTP / HTTPS 网页注入一个内容脚本，只在页面上画出悬浮球，并从后台取本标签页的节点、延迟和流量。它不读取页面内容；界面放在封闭的 Shadow DOM 里，网页的脚本读不到节点名和延迟。图标文件对网页开放（<span class="mono">web_accessible_resources</span>），仅用于悬浮球显示。</li>
+      <li><strong>节点延迟</strong>：显示的是 Mihomo 最近一次健康检查的结果；“测速”会让该节点向测试地址发一个很小的请求。</li>
+      <li>所有数据都只在本机处理，只会发送到你填写的本机 Controller 地址。请勿把 External Controller 暴露到公网。</li>
+    </ul>
+  </section>
+
+</div>
+
+<script src="common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

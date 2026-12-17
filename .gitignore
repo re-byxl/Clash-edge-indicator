@@ -1,0 +1,11 @@
+# 编辑器与本机工具的本地配置
+.qoder/
+.vscode/
+.idea/
+.claude/
+
+# 备份、日志与系统文件
+*.zip
+*.log
+.DS_Store
+Thumbs.db
